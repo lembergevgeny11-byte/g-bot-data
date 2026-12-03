@@ -17,10 +17,16 @@ def save(path, data):
     p = Path(path); old = p.stat().st_size if p.exists() else 0
     if len(data) < 0.9 * old: print('SKIP (меньше старого)', p); return False
     p.write_bytes(data); return True
+# 03.12.2026: макро из первоисточника FRED (только ряды без лицензий ICE/Moody's/UMich/Cboe)
+EXTRA = ['PCEPI', 'PCEPILFE', 'CPILFESL', 'ICSA', 'CCSA', 'PAYEMS', 'JTSJOL', 'INDPRO', 'RSAFS', 'HOUST',
+         'DFII10', 'DFII5', 'T10YIE', 'T5YIFR', 'DTWEXBGS', 'SOFR', 'DFF', 'NFCI', 'STLFSI4', 'WALCL',
+         'RRPONTSYD', 'DCOILWTICO', 'GDP', 'A191RL1Q225SBEA']
 ok = bad = 0
-for f in sorted(Path('fred').glob('*.csv')):
-    try: ok += save(f, get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={f.stem}'))
-    except Exception as e: bad += 1; print('FRED', f.stem, e)
+names = sorted({f.stem for f in Path('fred').glob('*.csv')} | set(EXTRA))
+for stem in names:
+    f = Path('fred') / f'{stem}.csv'
+    try: ok += save(f, get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={stem}'))
+    except Exception as e: bad += 1; print('FRED', stem, e)
 FF = 'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/'
 for name, z in {'FF5_daily.csv': 'F-F_Research_Data_5_Factors_2x3_daily_CSV.zip',
                 'FF5_monthly.csv': 'F-F_Research_Data_5_Factors_2x3_CSV.zip',
