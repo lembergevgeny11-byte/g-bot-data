@@ -7,3 +7,4 @@
 *credentials*
 *.pem
 *.key
+!.github/workflows/*.yml
