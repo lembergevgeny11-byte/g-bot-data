@@ -1,0 +1,9 @@
+# Ключи и токены сюда не попадают никогда (репо публичный)
+.secrets/
+*.env
+.env*
+*secret*
+*token*
+*credentials*
+*.pem
+*.key
