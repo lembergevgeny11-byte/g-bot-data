@@ -16,7 +16,7 @@
 
 Выход: sec/history/bankr/<квартал>.csv.gz (в репо), N-PORT и FINRA — в _upload/, workflow кладёт их в Releases и удаляет.
 Состояние sec/history/_state.json, журнал sec/history/_log.md (без User-Agent).
-Скрипт ничего не удаляет и таблицы не меняет.
+Скрипт ничего не удаляет и таблицы не меняет. Запуск: по расписанию, вручную или при правке этого файла.
 """
 import argparse
 import csv
