@@ -1,0 +1,53 @@
+name: Докачка истории (SEC-банкротства, N-PORT)
+
+# Порции до 25 минут за прогон, курсор в sec/history/_state.json, журнал sec/history/_log.md.
+# Банкротства и делистинги SEC (2001+) — в репо, sec/history/bankr/. N-PORT — в Releases (history-nport).
+# FINRA выключена до решения по условиям FINRA. Публичный репо: минуты Actions бесплатны.
+on:
+  push:
+    branches: [main]
+    paths: [tools/history_drip.py, .github/workflows/history_drip.yml]
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: history_drip
+  cancel-in-progress: false
+
+jobs:
+  drip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pandas pyarrow
+      - name: Порции
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python3 tools/history_drip.py --budget-min 25
+      - name: Большие наборы в Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for src in nport finra; do
+            [ -d "_upload/$src" ] && [ -n "$(ls -A _upload/$src)" ] || continue
+            gh release view "history-$src" >/dev/null 2>&1 || gh release create "history-$src" --title "history-$src" --notes "Постепенная докачка истории ($src), см. tools/history_drip.py"
+            gh release upload "history-$src" _upload/$src/* --clobber
+          done
+          rm -rf _upload
+      - run: python3 tools/catalog.py
+      - name: Commit
+        run: |
+          git config user.name "gbot-data[bot]"
+          git config user.email "gbot-data@users.noreply.github.com"
+          git add -A sec/history CATALOG.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "history: порция $(date -u +%F)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
