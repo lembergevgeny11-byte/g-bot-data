@@ -43,6 +43,9 @@ T0 = time.time()
 
 
 # ---------- сеть ----------
+LAST = {"code": None}
+
+
 def get(url, headers=None, tries=4, binary=False):
     h = {"User-Agent": UA}
     h.update(headers or {})
@@ -52,6 +55,7 @@ def get(url, headers=None, tries=4, binary=False):
                 b = r.read()
                 return b if binary else b.decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
+            LAST["code"] = e.code
             if e.code in (403, 404):
                 return None
             time.sleep(3 * (i + 1))
@@ -162,7 +166,7 @@ def sec_bankr_unit(unit):
                f"&dateRange=custom&startdt={start}&enddt={end}&from={frm}")
         txt = get(url)
         if txt is None:
-            raise RuntimeError(f"efts недоступен: {unit}")
+            raise RuntimeError(f"efts недоступен: {unit}, HTTP {LAST['code']}")
         j = json.loads(txt)
         hits = j.get("hits", {}).get("hits", [])
         global _PROBED
@@ -188,7 +192,7 @@ def sec_bankr_unit(unit):
     # Делистинги и снятие с регистрации: квартальный индекс
     idx = get(f"https://www.sec.gov/Archives/edgar/full-index/{y}/QTR{q}/form.idx")
     if idx is None:
-        raise RuntimeError(f"form.idx недоступен: {unit}")
+        raise RuntimeError(f"form.idx недоступен: {unit}, HTTP {LAST['code']}")
     kinds = {"25-NSE": "delist_25", "25": "delist_25", "15-12B": "dereg_15", "15-12G": "dereg_15"}
     for ln in idx.splitlines():
         form = ln.split(" ", 1)[0]
