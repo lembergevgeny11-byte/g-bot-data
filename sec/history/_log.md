@@ -147,3 +147,5 @@
 - 2026-12-16 18:21 UTC чистка bankr (tools/fix_bankr.py): дубли efts убраны, строк 70590 → 64762 (без 2004q3); match=text разделён на text_item3/text_other
 - 2026-12-16 18:21 UTC формат efts: ключи ответа ['_shards', 'aggregations', 'hits', 'query', 'timed_out', 'took'], поля записи ['adsh', 'biz_locations', 'biz_states', 'ciks', 'display_names', 'file_date', 'file_description', 'file_num', 'file_type', 'film_num', 'form', 'inc_states', 'items', 'period_ending', 'root_forms', 'sequence', 'sics', 'xsl']
 - 2026-12-16 18:21 UTC sec_bankr 2004q3 пересобран (8-K старого формата с 01.07.2004): 642 строк, банкротств 8-K: 309
+- 2026-12-16 18:38 UTC старт: SEC_USER_AGENT задан: да, бюджет 25.0 мин, источники sec_bankr,nport
+- 2026-12-16 18:38 UTC все порции на сегодня выполнены
