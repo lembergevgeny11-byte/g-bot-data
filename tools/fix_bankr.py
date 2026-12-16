@@ -7,7 +7,7 @@
    пункт 3 «Bankruptcy or Receivership») и text_other (шум). Ничего не удаляется.
 3. Квартал 2004q3 пересобирается заново (tools/history_drip.py): раньше 8-K старого формата
    с 01.07 по 22.08.2004 в него не попадали.
-Повторный запуск безопасен. Бэкап до чистки — тег backup-bankr-2026-12-16.
+Повторный запуск безопасен. Бэкап до чистки — ветка claude/backup-bankr-2026-12-16 (коммит 590a752).
 """
 import csv, glob, gzip, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
