@@ -13,7 +13,7 @@
 | `macro/` | CPI с 1913, макро с 1854, ВВП, 10Y с 1953, Шиллер (дивиденды, прибыль, CAPE с 1871) | FRED, Robert Shiller | вручную |
 | `sp500/` | составы S&P 500 по датам с 1996, входы/выходы тикеров, изменения с 2019 | открытый набор fja05680 / Википедия | вручную |
 | `sec/` | число акций в обращении 2009–2026, XBRL 604 компаний | SEC EDGAR (public domain) | вручную |
-| `sec/history/` | банкротства (8-K п.1.03, до 2004 — по тексту «Chapter 11»), делистинги (Form 25), снятие с регистрации (15-12B/G) с 2001; N-PORT фондов с 2019q4 — в Releases `history-nport` | SEC EDGAR (public domain) | ежедневно порциями, `tools/history_drip.py` |
+| `sec/history/` | банкротства (8-K п.1.03 с 23.08.2004, `match=items`; раньше — по тексту «Chapter 11»: `text_item3` — в 8-K старый пункт 3 «Bankruptcy or Receivership», надёжнее; `text_other` — много ложных, для бэктестов не брать; дубли efts убраны 16.12.2026, `tools/fix_bankr.py`), делистинги (Form 25), снятие с регистрации (15-12B/G) с 2001; N-PORT фондов с 2019q4 — в Releases `history-nport` | SEC EDGAR (public domain) | ежедневно порциями, `tools/history_drip.py` |
 
 Не выложено намеренно: спреды ICE BofA (BAML*, авторские права ICE), индекс Case-Shiller (S&P), индексы Cboe.
 Обновление: `.github/workflows/update.yml` (секретов не требует). Каталог: `tools/catalog.py`.

@@ -5,8 +5,12 @@
 
 Источники по приоритету:
   1. sec_bankr — банкротства и делистинги по отчётам SEC, по кварталам от новых к старым (2026→2001):
-       * 8-K с пунктом 1.03 (банкротство) — полнотекстовый поиск EDGAR (efts), с 2004Q3;
-         до 2004Q3 — 8-K с текстом "Chapter 11" (качество ниже, помечено match=text);
+       * 8-K с пунктом 1.03 (банкротство) — полнотекстовый поиск EDGAR (efts), с 23.08.2004 (match=items);
+         до 23.08.2004 — 8-K с текстом "Chapter 11": match=text_item3, если в 8-K старый пункт 3
+         «Bankruptcy or Receivership» (надёжнее), иначе match=text_other (много шума: упоминания чужих
+         дел, клиентов, выхода из банкротства);
+       * дубли efts (одна подача приходит несколько раз — основной документ и приложения) убираются
+         по (event, cik, accession);
        * Form 25 / 25-NSE (делистинг) и 15-12B / 15-12G (снятие с регистрации) — квартальный индекс EDGAR form.idx.
   2. nport — отчёты фондов N-PORT (DERA), по кварталам 2019q4→: чистые активы и месячные доходности классов.
        Читает из zip только нужные таблицы через HTTP Range, не скачивая архив целиком (если сервер не даёт Range — качает целиком).
@@ -157,8 +161,33 @@ def sec_bankr_unit(unit):
     start = dt.date(y, 3 * q - 2, 1)
     end = (dt.date(y + (q == 4), (3 * q) % 12 + 1, 1) - dt.timedelta(days=1))
     rows = []
-    # 8-K: пункт 1.03 (с 23.08.2004) или текст "Chapter 11" (раньше)
-    use_items = end >= dt.date(2004, 8, 23)
+    # 8-K: пункт 1.03 (с 23.08.2004) или текст "Chapter 11" (раньше); квартал перехода 2004q3 — оба запроса
+    cut = dt.date(2004, 8, 23)
+    parts = []
+    if start < cut:
+        parts.append((False, start, min(end, cut - dt.timedelta(days=1))))
+    if end >= cut:
+        parts.append((True, max(start, cut), end))
+    for use_items, a, b in parts:
+        sec_bankr_8k(unit, use_items, a, b, rows)
+    sec_bankr_index(unit, y, q, rows)
+    seen, out = set(), []
+    for r in rows:
+        k = (r[0], r[1], r[6])
+        if k not in seen:
+            seen.add(k)
+            out.append(r)
+    write_csv_gz(f"{OUT}/bankr/{unit}.csv.gz",
+                 ["event", "cik", "name", "form", "date", "items", "accession", "match"], out)
+    nb = sum(r[0] == "bankruptcy_8k" for r in out)
+    return f"{len(out)} строк, банкротств 8-K: {nb}"
+
+
+def text_match(items):
+    return "text_item3" if "3" in items else "text_other"
+
+
+def sec_bankr_8k(unit, use_items, start, end, rows):
     query = '"Item 1.03"' if use_items else '"Chapter 11"'
     frm, total = 0, None
     while True:
@@ -182,14 +211,17 @@ def sec_bankr_unit(unit):
             rows.append(["bankruptcy_8k", ";".join(s.get("ciks", [])), ";".join(s.get("display_names", [])),
                          s.get("form", ""), s.get("file_date", ""), ";".join(items),
                          s.get("adsh", h.get("_id", "").split(":")[0]),
-                         "items" if use_items else "text"])
+                         "items" if use_items else text_match(items)])
         frm += len(hits)
         if not hits or frm >= min(total, 10000):
             break
         time.sleep(0.15)
     if total and total > 10000:
         log(f"sec_bankr {unit}: efts >10000 совпадений, взяты первые 10000")
-    # Делистинги и снятие с регистрации: квартальный индекс
+
+
+def sec_bankr_index(unit, y, q, rows):
+    # Делистинги и снятие с регистрации: квартальный индекс (одна подача может быть от нескольких CIK — это не дубли)
     idx = get(f"https://www.sec.gov/Archives/edgar/full-index/{y}/QTR{q}/form.idx")
     if idx is None:
         raise RuntimeError(f"form.idx недоступен: {unit}, HTTP {LAST['code']}")
@@ -203,10 +235,6 @@ def sec_bankr_unit(unit):
                 continue
             name, cik, date, fname = m.groups()
             rows.append([kinds[form], cik, name, form, date, "", fname.split("/")[-1].replace(".txt", ""), "index"])
-    write_csv_gz(f"{OUT}/bankr/{unit}.csv.gz",
-                 ["event", "cik", "name", "form", "date", "items", "accession", "match"], rows)
-    nb = sum(r[0] == "bankruptcy_8k" for r in rows)
-    return f"{len(rows)} строк, банкротств 8-K: {nb}"
 
 
 # ---------- 2. N-PORT ----------

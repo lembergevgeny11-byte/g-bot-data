@@ -1,4 +1,4 @@
-# Каталог g-bot-data (обновлён 2026-12-16 07:25 UTC)
+# Каталог g-bot-data (обновлён 2026-12-16 18:21 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
@@ -48,23 +48,23 @@
 | `macro/Shiller_SP500_div_earn_CAPE_1871-2026.csv` | 120 КБ | 1871-01-01 … 2026-09-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/Shiller_SP500_div_earn_CAPE_1871-2026.csv |
 | `macro/US10Y_monthly_1953-2026.csv` | 14 КБ | 1953-04-01 … 2026-09-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/US10Y_monthly_1953-2026.csv |
 | `sec/SEC_XBRL_604_companies_2009-2025.json.gz` | 1510 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/SEC_XBRL_604_companies_2009-2025.json.gz |
-| `sec/history/_log.md` | 12 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
+| `sec/history/_log.md` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
 | `sec/history/_state.json` | 1 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_state.json |
-| `sec/history/bankr/2001q1.csv.gz` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q1.csv.gz |
-| `sec/history/bankr/2001q2.csv.gz` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q2.csv.gz |
-| `sec/history/bankr/2001q3.csv.gz` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q3.csv.gz |
-| `sec/history/bankr/2001q4.csv.gz` | 16 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q4.csv.gz |
-| `sec/history/bankr/2002q1.csv.gz` | 21 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2002q1.csv.gz |
-| `sec/history/bankr/2002q2.csv.gz` | 19 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2002q2.csv.gz |
-| `sec/history/bankr/2002q3.csv.gz` | 19 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2002q3.csv.gz |
-| `sec/history/bankr/2002q4.csv.gz` | 19 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2002q4.csv.gz |
-| `sec/history/bankr/2003q1.csv.gz` | 22 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2003q1.csv.gz |
-| `sec/history/bankr/2003q2.csv.gz` | 20 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2003q2.csv.gz |
-| `sec/history/bankr/2003q3.csv.gz` | 25 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2003q3.csv.gz |
-| `sec/history/bankr/2003q4.csv.gz` | 22 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2003q4.csv.gz |
-| `sec/history/bankr/2004q1.csv.gz` | 21 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2004q1.csv.gz |
-| `sec/history/bankr/2004q2.csv.gz` | 18 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2004q2.csv.gz |
-| `sec/history/bankr/2004q3.csv.gz` | 7 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2004q3.csv.gz |
+| `sec/history/bankr/2001q1.csv.gz` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q1.csv.gz |
+| `sec/history/bankr/2001q2.csv.gz` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q2.csv.gz |
+| `sec/history/bankr/2001q3.csv.gz` | 12 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q3.csv.gz |
+| `sec/history/bankr/2001q4.csv.gz` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q4.csv.gz |
+| `sec/history/bankr/2002q1.csv.gz` | 17 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2002q1.csv.gz |
+| `sec/history/bankr/2002q2.csv.gz` | 15 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2002q2.csv.gz |
+| `sec/history/bankr/2002q3.csv.gz` | 16 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2002q3.csv.gz |
+| `sec/history/bankr/2002q4.csv.gz` | 17 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2002q4.csv.gz |
+| `sec/history/bankr/2003q1.csv.gz` | 18 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2003q1.csv.gz |
+| `sec/history/bankr/2003q2.csv.gz` | 17 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2003q2.csv.gz |
+| `sec/history/bankr/2003q3.csv.gz` | 21 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2003q3.csv.gz |
+| `sec/history/bankr/2003q4.csv.gz` | 19 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2003q4.csv.gz |
+| `sec/history/bankr/2004q1.csv.gz` | 18 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2004q1.csv.gz |
+| `sec/history/bankr/2004q2.csv.gz` | 16 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2004q2.csv.gz |
+| `sec/history/bankr/2004q3.csv.gz` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2004q3.csv.gz |
 | `sec/history/bankr/2004q4.csv.gz` | 9 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2004q4.csv.gz |
 | `sec/history/bankr/2005q1.csv.gz` | 8 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2005q1.csv.gz |
 | `sec/history/bankr/2005q2.csv.gz` | 9 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2005q2.csv.gz |
