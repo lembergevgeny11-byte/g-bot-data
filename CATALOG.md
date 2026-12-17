@@ -1,4 +1,4 @@
-# Каталог g-bot-data (обновлён 2026-12-16 18:38 UTC)
+# Каталог g-bot-data (обновлён 2026-12-17 03:22 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
@@ -48,7 +48,7 @@
 | `macro/Shiller_SP500_div_earn_CAPE_1871-2026.csv` | 120 КБ | 1871-01-01 … 2026-09-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/Shiller_SP500_div_earn_CAPE_1871-2026.csv |
 | `macro/US10Y_monthly_1953-2026.csv` | 14 КБ | 1953-04-01 … 2026-09-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/US10Y_monthly_1953-2026.csv |
 | `sec/SEC_XBRL_604_companies_2009-2025.json.gz` | 1510 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/SEC_XBRL_604_companies_2009-2025.json.gz |
-| `sec/history/_log.md` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
+| `sec/history/_log.md` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
 | `sec/history/_state.json` | 1 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_state.json |
 | `sec/history/bankr/2001q1.csv.gz` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q1.csv.gz |
 | `sec/history/bankr/2001q2.csv.gz` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q2.csv.gz |
