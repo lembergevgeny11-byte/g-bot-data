@@ -2,6 +2,7 @@
 """Обновляет открытые ряды g-bot-data прямо из первоисточников (без ключей).
 FRED: каждый fred/<ID>.csv перекачивается с fredgraph.csv?id=<ID>.
 Фама–Френч: factors/*.csv из ZIP на сайте Кеннета Френча.
+Составы S&P 500: sp500/*.csv из открытого набора fja05680/sp500 на GitHub.
 Файл перезаписывается, только если новый не меньше 90% старого (защита от обрыва)."""
 import io, sys, time, urllib.request, zipfile
 from pathlib import Path
@@ -36,5 +37,24 @@ for name, z in {'FF5_daily.csv': 'F-F_Research_Data_5_Factors_2x3_daily_CSV.zip'
         zf = zipfile.ZipFile(io.BytesIO(get(FF + z)))
         ok += save(Path('factors') / name, zf.read(zf.namelist()[0]))
     except Exception as e: bad += 1; print('FF', name, e)
+# 19.12.2026: составы S&P 500 из открытого набора fja05680/sp500 (автор обновляет вручную раз в 1–3 месяца).
+# Берём файл, только если он прошёл проверки: заголовок, последняя дата не раньше нашей, размер не меньше 90%.
+FJA = 'https://raw.githubusercontent.com/fja05680/sp500/master/'
+SP = {'SP500_constituents_by_date_1996-2026.csv': ('S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv', 'date,tickers'),
+      'SP500_changes_since_2019.csv': ('sp500_changes_since_2019.csv', 'date,add,remove'),
+      'SP500_tickers_in_out.csv': ('sp500_ticker_start_end.csv', 'ticker,start_date,end_date')}
+def last_date(text):
+    d = [l[:10] for l in text.splitlines() if l[:4].isdigit()]
+    return max(d) if d else ''
+for name, (src, head) in SP.items():
+    f = Path('sp500') / name
+    try:
+        data = get(FJA + src); text = data.decode('utf-8')
+        if not text.startswith(head): raise ValueError('чужой заголовок')
+        old = f.read_text() if f.exists() else ''
+        if last_date(text) < last_date(old): raise ValueError(f'дата {last_date(text)} раньше нашей {last_date(old)}')
+        if text == old: continue
+        if save(f, data): ok += 1; print('S&P 500:', name, last_date(old), '->', last_date(text))
+    except Exception as e: bad += 1; print('SP500', name, e)
 print(f'обновлено {ok}, ошибок {bad}')
 sys.exit(1 if bad and not ok else 0)
