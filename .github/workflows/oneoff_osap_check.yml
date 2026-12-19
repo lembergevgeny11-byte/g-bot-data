@@ -1,12 +1,17 @@
 name: Разовая проверка Chen–Zimmermann (OSAP)
 
 # 19.12.2026: сопоставление permno OSAP с тикерами S&P 500 и покрытие ShortInterest / AnalystRevision.
-# Только ручной запуск. Данные не коммитятся — итог в артефакте прогона.
+# Только ручной запуск. С save=true кладёт osap/ (таблица по бумагам S&P 500), иначе итог только в артефакте.
 on:
   workflow_dispatch:
+    inputs:
+      save:
+        description: "Сохранить таблицу по S&P 500 в osap/"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
@@ -24,9 +29,19 @@ jobs:
           curl -sSL -o dl/predictors.parquet "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/main/Firm%20Level%20Characteristics/Predictors.parquet"
           curl -sSL -o dl/prices.parquet "https://github.com/Johnbrick123/sp500-data/releases/download/data/prices.parquet"
           ls -la dl
-      - run: python3 -I tools/osap_check.py dl/predictors.parquet dl/prices.parquet sp500/SP500_tickers_in_out.csv
+      - run: python3 -I tools/osap_check.py dl/predictors.parquet dl/prices.parquet sp500/SP500_tickers_in_out.csv ${{ inputs.save && '--save' || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: osap_check
           path: out/
           retention-days: 14
+      - name: Commit
+        if: ${{ inputs.save }}
+        run: |
+          python3 tools/catalog.py
+          git config user.name "gbot-data[bot]"
+          git config user.email "gbot-data@users.noreply.github.com"
+          git add osap CATALOG.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "osap: short interest и ревизии EPS по S&P 500 (Chen–Zimmermann, CC BY 4.0)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

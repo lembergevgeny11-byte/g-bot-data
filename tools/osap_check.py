@@ -65,3 +65,16 @@ cov.to_csv(out / 'signal_coverage_by_year.csv'); print(cov.to_string())
 for x in cols:
     print(x, 'первая дата', s.dropna(subset=[x]).yyyymm.min(), 'последняя', s.dropna(subset=[x]).yyyymm.max())
 c.head(3000).to_csv(out / 'candidates_top.csv', index=False)
+
+# --- сохранение (запуск с --save): таблица по бумагам S&P 500 в osap/ ---
+if '--save' in sys.argv:
+    od = Path('osap'); od.mkdir(exist_ok=True)
+    keep = top[top.base.isin(mem)][['ticker', 'base', 'permno', 'hits', 'overlap', 'share']]
+    keep = keep.rename(columns={'ticker': 'jb_label', 'base': 'ticker'})
+    keep.sort_values(['ticker', 'jb_label']).to_csv(od / 'osap_permno_ticker_map_sp500.csv', index=False)
+    sig = [x for x in ['ShortInterest', 'AnalystRevision', 'REV6', 'ChNAnalyst'] if x in o]
+    tab = o[o.permno.isin(keep.permno)].merge(keep[['permno', 'ticker', 'jb_label']], on='permno')
+    tab = tab.dropna(subset=sig, how='all')[['ticker', 'jb_label', 'permno', 'yyyymm'] + sig]
+    tab = tab[tab.yyyymm <= 202512].sort_values(['ticker', 'jb_label', 'yyyymm'])
+    tab.to_parquet(od / 'osap_sp500_short_interest_eps_revisions_1973-2025.parquet', index=False, compression='zstd')
+    print('сохранено:', len(tab), 'строк,', tab.ticker.nunique(), 'тикеров,', tab.yyyymm.min(), '…', tab.yyyymm.max())
