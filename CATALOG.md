@@ -1,4 +1,4 @@
-# Каталог g-bot-data (обновлён 2026-12-19 03:18 UTC)
+# Каталог g-bot-data (обновлён 2026-12-19 12:58 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
@@ -45,8 +45,14 @@
 | `macro/CPI_US_monthly_1913-2026.csv` | 28 КБ | 1913-01-01 … 2026-09-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/CPI_US_monthly_1913-2026.csv |
 | `macro/FRED_macro_monthly_CPI_UNRATE_USREC_M2_1854-2026.csv` | 84 КБ | 1854-12-01 … 2026-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/FRED_macro_monthly_CPI_UNRATE_USREC_M2_1854-2026.csv |
 | `macro/GDP_US_quarterly_1947-2024.csv` | 10 КБ | 1947-01-01 … 2024-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/GDP_US_quarterly_1947-2024.csv |
-| `macro/Shiller_SP500_div_earn_CAPE_1871-2026.csv` | 120 КБ | 1871-01-01 … 2026-09-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/Shiller_SP500_div_earn_CAPE_1871-2026.csv |
+| `macro/Shiller_SP500_div_earn_CAPE_1871-2026.csv` | 117 КБ | 1871-01-01 … 2026-12-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/Shiller_SP500_div_earn_CAPE_1871-2026.csv |
 | `macro/US10Y_monthly_1953-2026.csv` | 14 КБ | 1953-04-01 … 2026-09-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/US10Y_monthly_1953-2026.csv |
+| `options/dolthub_puts/SPY_puts_2019-2026.csv` | 6046 КБ | 2019-05-10 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/options/dolthub_puts/SPY_puts_2019-2026.csv |
+| `options/dolthub_puts/XLB_puts_2019-2026.csv` | 5033 КБ | 2019-05-10 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/options/dolthub_puts/XLB_puts_2019-2026.csv |
+| `options/dolthub_puts/XLE_puts_2019-2026.csv` | 5552 КБ | 2019-05-10 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/options/dolthub_puts/XLE_puts_2019-2026.csv |
+| `options/dolthub_puts/XLF_puts_2019-2026.csv` | 5544 КБ | 2019-05-10 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/options/dolthub_puts/XLF_puts_2019-2026.csv |
+| `options/dolthub_puts/XLK_puts_2019-2026.csv` | 5796 КБ | 2019-05-10 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/options/dolthub_puts/XLK_puts_2019-2026.csv |
+| `options/dolthub_puts/XLP_puts_2019-2026.csv` | 5182 КБ | 2019-05-10 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/options/dolthub_puts/XLP_puts_2019-2026.csv |
 | `sec/SEC_XBRL_604_companies_2009-2025.json.gz` | 1510 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/SEC_XBRL_604_companies_2009-2025.json.gz |
 | `sec/history/_log.md` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
 | `sec/history/_state.json` | 1 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_state.json |
