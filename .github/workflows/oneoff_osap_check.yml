@@ -1,0 +1,32 @@
+name: Разовая проверка Chen–Zimmermann (OSAP)
+
+# 19.12.2026: сопоставление permno OSAP с тикерами S&P 500 и покрытие ShortInterest / AnalystRevision.
+# Только ручной запуск. Данные не коммитятся — итог в артефакте прогона.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pandas pyarrow
+      - name: Скачать данные
+        run: |
+          mkdir -p dl
+          curl -sSL -o dl/predictors.parquet "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/main/Firm%20Level%20Characteristics/Predictors.parquet"
+          curl -sSL -o dl/prices.parquet "https://github.com/Johnbrick123/sp500-data/releases/download/data/prices.parquet"
+          ls -la dl
+      - run: python3 -I tools/osap_check.py dl/predictors.parquet dl/prices.parquet sp500/SP500_tickers_in_out.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osap_check
+          path: out/
+          retention-days: 14
