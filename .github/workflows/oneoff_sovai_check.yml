@@ -1,0 +1,26 @@
+name: Разовая сверка short interest sovai с osap/
+
+# 19.12.2026. sovai/short_selling — лицензия не указана, поэтому сырой файл не коммитится и не выкладывается
+# артефактом: в лог пишется только сводка сверки.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pandas pyarrow
+      - name: Скачать sovai
+        run: |
+          mkdir -p dl
+          curl -sSL -o dl/short_selling.parquet "https://huggingface.co/datasets/sovai/short_selling/resolve/main/short_selling.parquet"
+          ls -la dl; sha256sum dl/short_selling.parquet
+      - run: python3 -I tools/sovai_check.py dl/short_selling.parquet osap/osap_sp500_short_interest_eps_revisions_1973-2025.parquet
