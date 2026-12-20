@@ -14,11 +14,16 @@
        * Form 25 / 25-NSE (делистинг) и 15-12B / 15-12G (снятие с регистрации) — квартальный индекс EDGAR form.idx.
   2. nport — отчёты фондов N-PORT (DERA), по кварталам 2019q4→: чистые активы и месячные доходности классов.
        Читает из zip только нужные таблицы через HTTP Range, не скачивая архив целиком (если сервер не даёт Range — качает целиком).
+  2b. nport_ext — скрытые таблицы тех же архивов N-PORT (решение Евгения 20.12.2026, строка 69 листа «Базы данных»):
+       чувствительность к ставке (DV01/DV100 по срокам) и к кредитному спреду IG/HY, месячные продажи/выкупы/реинвестирование,
+       реализованная и нереализованная прибыль (всего и по классам активов), займы до и после 1 года, привилегированные акции;
+       по долговым бумагам — доля чистых активов в дефолте, с просрочкой купона и с PIK (сумма PERCENTAGE по фонду-отчёту).
+       Архив качается целиком во /tmp (таблица позиций большая, Range по кускам слишком медленный) и удаляется после квартала.
   3. finra (выключена по умолчанию) — дневной объём коротких продаж FINRA по месяцам с 2009-08 (только площадки FINRA; это не short interest).
        Фильтр тикеров: история S&P 500 из sp500/.
   (рейтинги 17g-7 — ждут адресов файлов агентств, см. README.)
 
-Выход: sec/history/bankr/<квартал>.csv.gz (в репо), N-PORT и FINRA — в _upload/, workflow кладёт их в Releases и удаляет.
+Выход: sec/history/bankr/<квартал>.csv.gz (в репо), N-PORT (и nport_ext: <квартал>_ext_*.parquet) и FINRA — в _upload/, workflow кладёт их в Releases и удаляет.
 Состояние sec/history/_state.json, журнал sec/history/_log.md (без User-Agent).
 Скрипт ничего не удаляет и таблицы не меняет. Запуск: по расписанию, вручную или при правке этого файла.
 """
@@ -281,6 +286,116 @@ def nport_unit(unit):
     return f"фондов-отчётов {len(fri)}, режим {mode}"
 
 
+# ---------- 2b. N-PORT, скрытые таблицы ----------
+NPORT_EXT_FRI = [
+    "ACCESSION_NUMBER", "SERIES_ID", "TOTAL_ASSETS", "TOTAL_LIABILITIES", "NET_ASSETS", "ASSETS_INVESTED",
+    "BORROWING_PAY_WITHIN_1YR", "CTRLD_COMPANIES_PAY_WITHIN_1YR", "OTHER_AFFILIA_PAY_WITHIN_1YR", "OTHER_PAY_WITHIN_1YR",
+    "BORROWING_PAY_AFTER_1YR", "CTRLD_COMPANIES_PAY_AFTER_1YR", "OTHER_AFFILIA_PAY_AFTER_1YR", "OTHER_PAY_AFTER_1YR",
+    "DELAYED_DELIVERY", "STANDBY_COMMITMENT", "LIQUIDATION_PREFERENCE", "CASH_NOT_RPTD_IN_C_OR_D",
+    "CREDIT_SPREAD_3MON_INVEST", "CREDIT_SPREAD_1YR_INVEST", "CREDIT_SPREAD_5YR_INVEST", "CREDIT_SPREAD_10YR_INVEST",
+    "CREDIT_SPREAD_30YR_INVEST", "CREDIT_SPREAD_3MON_NONINVEST", "CREDIT_SPREAD_1YR_NONINVEST", "CREDIT_SPREAD_5YR_NONINVEST",
+    "CREDIT_SPREAD_10YR_NONINVEST", "CREDIT_SPREAD_30YR_NONINVEST", "IS_NON_CASH_COLLATERAL",
+    "NET_REALIZE_GAIN_NONDERIV_MON1", "NET_UNREALIZE_AP_NONDERIV_MON1", "NET_REALIZE_GAIN_NONDERIV_MON2",
+    "NET_UNREALIZE_AP_NONDERIV_MON2", "NET_REALIZE_GAIN_NONDERIV_MON3", "NET_UNREALIZE_AP_NONDERIV_MON3",
+    "SALES_FLOW_MON1", "REINVESTMENT_FLOW_MON1", "REDEMPTION_FLOW_MON1", "SALES_FLOW_MON2", "REINVESTMENT_FLOW_MON2",
+    "REDEMPTION_FLOW_MON2", "SALES_FLOW_MON3", "REINVESTMENT_FLOW_MON3", "REDEMPTION_FLOW_MON3",
+]
+DEBT_FLAGS = {"IS_DEFAULT": "default", "ARE_ANY_INTEREST_PAYMENT": "arrears", "IS_ANY_PORTION_INTEREST_PAID": "pik"}
+
+
+def download(url, path, tries=4):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as f:
+                while True:
+                    b = r.read(1 << 22)
+                    if not b:
+                        break
+                    f.write(b)
+            return path
+        except urllib.error.HTTPError as e:
+            LAST["code"] = e.code
+            if e.code in (403, 404):
+                break
+            time.sleep(5 * (i + 1))
+        except Exception:
+            time.sleep(5 * (i + 1))
+    if os.path.exists(path):
+        os.remove(path)
+    raise RuntimeError(f"не скачан {url.rsplit('/', 1)[-1]} (код {LAST['code']})")
+
+
+def nport_ext_unit(unit, src=None):
+    import numpy as np
+    import pandas as pd
+    url = f"https://www.sec.gov/files/dera/data/form-n-port-data-sets/{unit}_nport.zip"
+    tmp = src or download(url, f"/tmp/{unit}_nport.zip")
+    os.makedirs(f"{UP}/nport", exist_ok=True)
+    msg = []
+
+    def rd(z, t, cols, **kw):
+        want = set(cols)
+        return pd.read_csv(z.open(t), sep="\t", dtype=str, usecols=lambda c: c in want,
+                           on_bad_lines="skip", encoding_errors="replace", **kw)
+
+    try:
+        with zipfile.ZipFile(tmp) as z:
+            names = set(z.namelist())
+            fri = rd(z, "FUND_REPORTED_INFO.tsv", NPORT_EXT_FRI)
+            fri.to_parquet(f"{UP}/nport/{unit}_ext_info.parquet", index=False)
+            msg.append(f"info {len(fri)}")
+            if "INTEREST_RATE_RISK.tsv" in names:
+                with z.open("INTEREST_RATE_RISK.tsv") as f:
+                    irr = pd.read_csv(f, sep="\t", dtype=str, on_bad_lines="skip", encoding_errors="replace")
+                irr.to_parquet(f"{UP}/nport/{unit}_ext_rate_risk.parquet", index=False)
+                msg.append(f"rate_risk {len(irr)}")
+            if "MONTHLY_RETURN_CAT_INSTRUMENT.tsv" in names:
+                with z.open("MONTHLY_RETURN_CAT_INSTRUMENT.tsv") as f:
+                    cat = pd.read_csv(f, sep="\t", dtype=str, on_bad_lines="skip", encoding_errors="replace")
+                cat.to_parquet(f"{UP}/nport/{unit}_ext_gain_by_cat.parquet", index=False)
+                msg.append(f"gain_by_cat {len(cat)}")
+            if {"DEBT_SECURITY.tsv", "FUND_REPORTED_HOLDING.tsv"} <= names:
+                ids = {"debt": []}
+                ids.update({k: [] for k in DEBT_FLAGS.values()})
+                for ch in rd(z, "DEBT_SECURITY.tsv", ["HOLDING_ID", *DEBT_FLAGS], chunksize=2_000_000):
+                    hid = pd.to_numeric(ch["HOLDING_ID"], errors="coerce")
+                    ok = hid.notna()
+                    ids["debt"].append(hid[ok].astype("int64").to_numpy())
+                    for col, key in DEBT_FLAGS.items():
+                        if col in ch:
+                            y = ok & ch[col].fillna("").str.upper().eq("Y")
+                            ids[key].append(hid[y].astype("int64").to_numpy())
+                ids = {k: np.unique(np.concatenate(v)) if v else np.array([], dtype="int64") for k, v in ids.items()}
+                parts = []
+                for ch in rd(z, "FUND_REPORTED_HOLDING.tsv", ["HOLDING_ID", "ACCESSION_NUMBER", "PERCENTAGE", "CURRENCY_VALUE"],
+                             chunksize=2_000_000):
+                    hid = pd.to_numeric(ch["HOLDING_ID"], errors="coerce").fillna(-1).astype("int64").to_numpy()
+                    debt = np.isin(hid, ids["debt"])
+                    if not debt.any():
+                        continue
+                    ch = ch[debt]
+                    hid = hid[debt]
+                    pct = pd.to_numeric(ch["PERCENTAGE"], errors="coerce").fillna(0.0).to_numpy()
+                    val = pd.to_numeric(ch["CURRENCY_VALUE"], errors="coerce").fillna(0.0).to_numpy()
+                    d = {"ACCESSION_NUMBER": ch["ACCESSION_NUMBER"].to_numpy(), "n_debt": 1, "debt_pct": pct, "debt_value": val}
+                    for key in DEBT_FLAGS.values():
+                        m = np.isin(hid, ids[key])
+                        d[f"n_{key}"] = m.astype("int64")
+                        d[f"{key}_pct"] = np.where(m, pct, 0.0)
+                        d[f"{key}_value"] = np.where(m, val, 0.0)
+                    parts.append(pd.DataFrame(d).groupby("ACCESSION_NUMBER").sum())
+                if parts:
+                    agg = pd.concat(parts).groupby(level=0).sum().reset_index()
+                    agg.to_parquet(f"{UP}/nport/{unit}_ext_debt_flags.parquet", index=False)
+                    msg.append(f"debt_flags {len(agg)} (бумаг: долг {len(ids['debt'])}, дефолт {len(ids['default'])}, "
+                               f"просрочка {len(ids['arrears'])}, PIK {len(ids['pik'])})")
+    finally:
+        if src is None and os.path.exists(tmp):
+            os.remove(tmp)
+    return ", ".join(msg)
+
+
 # ---------- 3. FINRA ----------
 _KEEP = None
 
@@ -350,6 +465,7 @@ def plan(today):
     return [
         ("sec_bankr", quarters((2001, 1), lq), sec_bankr_unit),
         ("nport", list(reversed(quarters((2019, 4), lq))), nport_unit),
+        ("nport_ext", list(reversed(quarters((2019, 4), lq))), nport_ext_unit),
         ("finra", list(reversed(months)), finra_unit),
     ]
 
@@ -357,7 +473,7 @@ def plan(today):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget-min", type=float, default=12, help="жёсткий бюджет минут на прогон")
-    ap.add_argument("--only", default="sec_bankr,nport", help="через запятую: sec_bankr,nport,finra (finra выключена до решения по условиям FINRA)")
+    ap.add_argument("--only", default="sec_bankr,nport,nport_ext", help="через запятую: sec_bankr,nport,nport_ext,finra (finra выключена до решения по условиям FINRA)")
     ap.add_argument("--max-units", type=int, default=999)
     a = ap.parse_args()
     st = load_state()
