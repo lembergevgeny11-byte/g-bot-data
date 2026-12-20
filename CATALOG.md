@@ -1,4 +1,4 @@
-# Каталог g-bot-data (обновлён 2026-12-20 09:05 UTC)
+# Каталог g-bot-data (обновлён 2026-12-20 09:51 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
@@ -82,8 +82,8 @@
 | `sec/bdc_report/bdc_report_2024.csv` | 19 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2024.csv |
 | `sec/bdc_report/bdc_report_2025.csv` | 21 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2025.csv |
 | `sec/bdc_report/bdc_report_2026.csv` | 23 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2026.csv |
-| `sec/history/_log.md` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
-| `sec/history/_state.json` | 1 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_state.json |
+| `sec/history/_log.md` | 20 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
+| `sec/history/_state.json` | 2 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_state.json |
 | `sec/history/bankr/2001q1.csv.gz` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q1.csv.gz |
 | `sec/history/bankr/2001q2.csv.gz` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q2.csv.gz |
 | `sec/history/bankr/2001q3.csv.gz` | 12 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q3.csv.gz |
