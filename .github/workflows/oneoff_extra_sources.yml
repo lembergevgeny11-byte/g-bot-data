@@ -1,0 +1,32 @@
+name: Разовая закачка открытых наборов (20.12)
+
+# 20.12.2026: 49 отраслей Френча и excess bond premium ФРС (через tools/update.py, дальше обновляются им же),
+# JST Macrohistory R6 и SEC BDC Report 2012–2026 (tools/extra_sources.py). Кладёт файлы в ветку, с которой запущен.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-78aoj2]
+    paths: [.github/workflows/oneoff_extra_sources.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/update.py
+      - run: python3 -I tools/extra_sources.py
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      - run: python3 tools/catalog.py
+      - name: Commit
+        run: |
+          git config user.name "gbot-data[bot]"
+          git config user.email "gbot-data@users.noreply.github.com"
+          git add factors macro sec/bdc_report CATALOG.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "data: 49 отраслей Френча, EBP ФРС, JST R6, SEC BDC Report 2012–2026"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
