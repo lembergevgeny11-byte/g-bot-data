@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Обновляет открытые ряды g-bot-data прямо из первоисточников (без ключей).
 FRED: каждый fred/<ID>.csv перекачивается с fredgraph.csv?id=<ID>.
-Фама–Френч: factors/*.csv из ZIP на сайте Кеннета Френча.
+Фама–Френч: factors/*.csv из ZIP на сайте Кеннета Френча (5 факторов, моментум, 49 отраслей).
+ФРС: macro/FED_excess_bond_premium_monthly.csv (excess bond premium).
 Составы S&P 500: sp500/*.csv из открытого набора fja05680/sp500 на GitHub.
 Файл перезаписывается, только если новый не меньше 90% старого (защита от обрыва)."""
 import io, sys, time, urllib.request, zipfile
@@ -37,6 +38,19 @@ for name, z in {'FF5_daily.csv': 'F-F_Research_Data_5_Factors_2x3_daily_CSV.zip'
         zf = zipfile.ZipFile(io.BytesIO(get(FF + z)))
         ok += save(Path('factors') / name, zf.read(zf.namelist()[0]))
     except Exception as e: bad += 1; print('FF', name, e)
+# 20.12.2026: 49 отраслевых портфелей Френча (дневные и месячные; в файле таблицы value- и equal-weighted).
+for name, z in {'IND49_daily.csv': '49_Industry_Portfolios_daily_CSV.zip',
+                'IND49_monthly.csv': '49_Industry_Portfolios_CSV.zip'}.items():
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(get(FF + z)))
+        ok += save(Path('factors') / name, zf.read(zf.namelist()[0]))
+    except Exception as e: bad += 1; print('FF', name, e)
+# 20.12.2026: excess bond premium ФРС (Gilchrist–Zakrajšek), месячно с 1973; работа ФРС — public domain.
+try:
+    data = get('https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv')
+    if not data[:200].decode('utf-8', 'replace').lower().lstrip().startswith('date'): raise ValueError('чужой заголовок')
+    ok += save(Path('macro') / 'FED_excess_bond_premium_monthly.csv', data)
+except Exception as e: bad += 1; print('EBP', e)
 # 19.12.2026: составы S&P 500 из открытого набора fja05680/sp500 (автор обновляет вручную раз в 1–3 месяца).
 # Берём файл, только если он прошёл проверки: заголовок, последняя дата не раньше нашей, размер не меньше 90%.
 FJA = 'https://raw.githubusercontent.com/fja05680/sp500/master/'
