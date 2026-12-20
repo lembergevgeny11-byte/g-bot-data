@@ -17,4 +17,4 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -q pyarrow
-      - run: python3 tools/private_sources_check.py
+      - run: python3 tools/private_sources_check.py dc

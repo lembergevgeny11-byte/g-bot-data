@@ -5,9 +5,13 @@ import hashlib, io, json, re, subprocess, sys, urllib.request, zipfile
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'g-bot-data (research)'}), timeout=300) as r: return r.read()
 sha = lambda b: hashlib.sha256(b).hexdigest()
+ONLY_DC = len(sys.argv) > 1
 # 1. sovai/bankruptcy (Hugging Face)
-info = json.loads(get('https://huggingface.co/api/datasets/sovai/bankruptcy'))
-rev = info.get('sha'); print('sovai/bankruptcy commit', rev, 'lastModified', info.get('lastModified'), 'gated', info.get('gated'), 'license', (info.get('cardData') or {}).get('license'))
+if ONLY_DC: info = {'siblings': []}
+else:
+  info = None
+if info is None: info = json.loads(get('https://huggingface.co/api/datasets/sovai/bankruptcy'))
+rev = info.get('sha'); ONLY_DC or print('sovai/bankruptcy commit', rev, 'lastModified', info.get('lastModified'), 'gated', info.get('gated'), 'license', (info.get('cardData') or {}).get('license'))
 files = [s['rfilename'] for s in info.get('siblings', [])]; print('files', files)
 import pyarrow.parquet as pq
 for f in files:
@@ -30,3 +34,9 @@ for n in sorted(data)[:5] + ['...'] + sorted(data)[-5:]: print('   ', n)
 ext = {}
 for n in data: ext[n.rsplit('.', 1)[-1]] = ext.get(n.rsplit('.', 1)[-1], 0) + 1
 print('  data ext', ext)
+xl = sorted(n for n in data if n.endswith(('.xls', '.xlsx')))
+from collections import Counter
+print('  xls folders', Counter(n.rsplit('/', 1)[0].split('/', 1)[1] for n in xl))
+for n in xl[:4] + xl[-4:]: print('   XL', n.split('/', 1)[1], z.getinfo(n).file_size)
+other = Counter(n.split('/', 1)[1].split('/')[1] if n.count('/') > 2 else '.' for n in data)
+print('  data subfolders', other)
