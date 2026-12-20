@@ -1,10 +1,12 @@
-# Каталог g-bot-data (обновлён 2026-12-20 03:17 UTC)
+# Каталог g-bot-data (обновлён 2026-12-20 08:51 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
 | `.gitignore` | 0 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/.gitignore |
 | `factors/FF5_daily.csv` | 996 КБ | 19630701 … 20261030 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/FF5_daily.csv |
 | `factors/FF5_monthly.csv` | 50 КБ | 196307 … 202610 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/FF5_monthly.csv |
+| `factors/IND49_daily.csv` | 20697 КБ | 19260701 … 20261030 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/IND49_daily.csv |
+| `factors/IND49_monthly.csv` | 2213 КБ | 192607 … 202610 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/IND49_monthly.csv |
 | `factors/MOM_daily.csv` | 462 КБ | 19261103 … 20261030 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/MOM_daily.csv |
 | `factors/MOM_monthly.csv` | 21 КБ | 192701 … 202610 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/MOM_monthly.csv |
 | `fred/A191RL1Q225SBEA.csv` | 4 КБ | 1947-04-01 … 2026-07-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/A191RL1Q225SBEA.csv |
@@ -43,8 +45,10 @@
 | `fred/USREC.csv` | 26 КБ | 1854-12-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/USREC.csv |
 | `fred/WALCL.csv` | 22 КБ | 2002-12-18 … 2026-12-16 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/WALCL.csv |
 | `macro/CPI_US_monthly_1913-2026.csv` | 28 КБ | 1913-01-01 … 2026-09-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/CPI_US_monthly_1913-2026.csv |
+| `macro/FED_excess_bond_premium_monthly.csv` | 43 КБ | 1973-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/FED_excess_bond_premium_monthly.csv |
 | `macro/FRED_macro_monthly_CPI_UNRATE_USREC_M2_1854-2026.csv` | 84 КБ | 1854-12-01 … 2026-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/FRED_macro_monthly_CPI_UNRATE_USREC_M2_1854-2026.csv |
 | `macro/GDP_US_quarterly_1947-2024.csv` | 10 КБ | 1947-01-01 … 2024-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/GDP_US_quarterly_1947-2024.csv |
+| `macro/JST_macrohistory_R6.xlsx` | 1375 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/JST_macrohistory_R6.xlsx |
 | `macro/Shiller_SP500_div_earn_CAPE_1871-2026.csv` | 117 КБ | 1871-01-01 … 2026-12-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/Shiller_SP500_div_earn_CAPE_1871-2026.csv |
 | `macro/US10Y_monthly_1953-2026.csv` | 14 КБ | 1953-04-01 … 2026-09-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/US10Y_monthly_1953-2026.csv |
 | `options/dolthub_puts/EQNR_puts_2019-2026.csv` | 104 КБ | 2019-05-10 … 2020-12-02 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/options/dolthub_puts/EQNR_puts_2019-2026.csv |
@@ -63,6 +67,21 @@
 | `osap/osap_permno_ticker_map_sp500.csv` | 42 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/osap/osap_permno_ticker_map_sp500.csv |
 | `osap/osap_sp500_short_interest_eps_revisions_1973-2025.parquet` | 6781 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/osap/osap_sp500_short_interest_eps_revisions_1973-2025.parquet |
 | `sec/SEC_XBRL_604_companies_2009-2025.json.gz` | 1510 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/SEC_XBRL_604_companies_2009-2025.json.gz |
+| `sec/bdc_report/bdc_report_2012.csv` | 16 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2012.csv |
+| `sec/bdc_report/bdc_report_2013.csv` | 47 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2013.csv |
+| `sec/bdc_report/bdc_report_2014.csv` | 17 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2014.csv |
+| `sec/bdc_report/bdc_report_2015.csv` | 15 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2015.csv |
+| `sec/bdc_report/bdc_report_2016.csv` | 16 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2016.csv |
+| `sec/bdc_report/bdc_report_2017.csv` | 15 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2017.csv |
+| `sec/bdc_report/bdc_report_2018.csv` | 15 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2018.csv |
+| `sec/bdc_report/bdc_report_2019.csv` | 15 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2019.csv |
+| `sec/bdc_report/bdc_report_2020.csv` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2020.csv |
+| `sec/bdc_report/bdc_report_2021.csv` | 15 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2021.csv |
+| `sec/bdc_report/bdc_report_2022.csv` | 18 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2022.csv |
+| `sec/bdc_report/bdc_report_2023.csv` | 19 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2023.csv |
+| `sec/bdc_report/bdc_report_2024.csv` | 19 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2024.csv |
+| `sec/bdc_report/bdc_report_2025.csv` | 21 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2025.csv |
+| `sec/bdc_report/bdc_report_2026.csv` | 23 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2026.csv |
 | `sec/history/_log.md` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
 | `sec/history/_state.json` | 1 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_state.json |
 | `sec/history/bankr/2001q1.csv.gz` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q1.csv.gz |
