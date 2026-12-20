@@ -1,0 +1,17 @@
+name: Сводка по наборам без лицензии (20.12)
+# Только лог: сырые файлы не коммитятся и не выкладываются артефактом (наборы без лицензии, только приватно).
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/private-src-check-*]
+    paths: [.github/workflows/oneoff_private_sources_check.yml, tools/private_sources_check.py]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyarrow
+      - run: python3 -I tools/private_sources_check.py
