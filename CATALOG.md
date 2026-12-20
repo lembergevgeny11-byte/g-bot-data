@@ -1,10 +1,8 @@
-# Каталог g-bot-data (обновлён 2026-12-19 19:46 UTC)
+# Каталог g-bot-data (обновлён 2026-12-20 03:17 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
 | `.gitignore` | 0 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/.gitignore |
-| `dl/predictors.parquet` | 1889011 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/dl/predictors.parquet |
-| `dl/prices.parquet` | 231114 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/dl/prices.parquet |
 | `factors/FF5_daily.csv` | 996 КБ | 19630701 … 20261030 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/FF5_daily.csv |
 | `factors/FF5_monthly.csv` | 50 КБ | 196307 … 202610 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/FF5_monthly.csv |
 | `factors/MOM_daily.csv` | 462 КБ | 19261103 … 20261030 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/MOM_daily.csv |
@@ -64,9 +62,6 @@
 | `options/dolthub_puts/XLY_puts_2019-2026.csv` | 5811 КБ | 2019-05-10 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/options/dolthub_puts/XLY_puts_2019-2026.csv |
 | `osap/osap_permno_ticker_map_sp500.csv` | 42 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/osap/osap_permno_ticker_map_sp500.csv |
 | `osap/osap_sp500_short_interest_eps_revisions_1973-2025.parquet` | 6781 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/osap/osap_sp500_short_interest_eps_revisions_1973-2025.parquet |
-| `out/candidates_top.csv` | 49 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/out/candidates_top.csv |
-| `out/permno_ticker_map.csv` | 52 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/out/permno_ticker_map.csv |
-| `out/signal_coverage_by_year.csv` | 1 КБ | 1990 … 2027 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/out/signal_coverage_by_year.csv |
 | `sec/SEC_XBRL_604_companies_2009-2025.json.gz` | 1510 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/SEC_XBRL_604_companies_2009-2025.json.gz |
 | `sec/history/_log.md` | 14 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
 | `sec/history/_state.json` | 1 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_state.json |
