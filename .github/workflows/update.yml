@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/update.py
+        env:
+          # 20.12.2026: бесплатный ключ FRED (fredaccount.stlouisfed.org); без него — старый путь через fredgraph.csv
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - run: python3 tools/catalog.py
       - name: Commit
         run: |

@@ -5,13 +5,16 @@ FRED: каждый fred/<ID>.csv перекачивается с fredgraph.csv?i
 ФРС: macro/FED_excess_bond_premium_monthly.csv (excess bond premium).
 Составы S&P 500: sp500/*.csv из открытого набора fja05680/sp500 на GitHub.
 Файл перезаписывается, только если новый не меньше 90% старого (защита от обрыва)."""
-import io, sys, time, urllib.request, zipfile
+import io, sys, time, urllib.error, urllib.request, zipfile
 from pathlib import Path
 UA = {'User-Agent': 'g-bot-data updater (research)'}
 def get(url):
     for k in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r: return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 403, 404): raise  # отказ сервера: повтор не поможет, а тратит минуты прогона
+            err = e; time.sleep(5 * (k + 1))
         except Exception as e:
             err = e; time.sleep(5 * (k + 1))
     raise err
@@ -23,12 +26,27 @@ def save(path, data):
 EXTRA = ['PCEPI', 'PCEPILFE', 'CPILFESL', 'ICSA', 'CCSA', 'PAYEMS', 'JTSJOL', 'INDPRO', 'RSAFS', 'HOUST',
          'DFII10', 'DFII5', 'T10YIE', 'T5YIFR', 'DTWEXBGS', 'SOFR', 'DFF', 'NFCI', 'STLFSI4', 'WALCL',
          'RRPONTSYD', 'DCOILWTICO', 'GDP', 'A191RL1Q225SBEA']
+# 20.12.2026: с 19.12 страница fredgraph.csv отвечает 403 на часть запросов из GitHub Actions.
+# Если задан секрет FRED_API_KEY, ряды берутся через официальный API FRED (api.stlouisfed.org) —
+# тот же CSV: observation_date,<ID>, пропуски пустые. Без ключа — как раньше, но с паузой между запросами.
+import json, os
+FRED_KEY = os.environ.get('FRED_API_KEY', '').strip()
+def fred_csv(sid):
+    if not FRED_KEY:
+        return get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}')
+    j = json.loads(get(f'https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={FRED_KEY}&file_type=json'))
+    obs = j.get('observations') or []
+    if not obs: raise ValueError('API FRED: пустой ряд')
+    lines = [f'observation_date,{sid}'] + [f"{o['date']},{'' if o['value'] == '.' else o['value']}" for o in obs]
+    return ('\n'.join(lines) + '\n').encode()
 ok = bad = 0
 names = sorted({f.stem for f in Path('fred').glob('*.csv')} | set(EXTRA))
+print('FRED через', 'API (ключ задан)' if FRED_KEY else 'fredgraph.csv (ключа нет)')
 for stem in names:
     f = Path('fred') / f'{stem}.csv'
-    try: ok += save(f, get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={stem}'))
-    except Exception as e: bad += 1; print('FRED', stem, e)
+    try: ok += save(f, fred_csv(stem))
+    except Exception as e: bad += 1; print('FRED', stem, str(e).replace(FRED_KEY, '***') if FRED_KEY else e)
+    time.sleep(0.6 if FRED_KEY else 2)
 FF = 'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/'
 for name, z in {'FF5_daily.csv': 'F-F_Research_Data_5_Factors_2x3_daily_CSV.zip',
                 'FF5_monthly.csv': 'F-F_Research_Data_5_Factors_2x3_CSV.zip',
