@@ -2,11 +2,9 @@ name: Разовая закачка открытых наборов (20.12)
 
 # 20.12.2026: 49 отраслей Френча и excess bond premium ФРС (первая закачка; дальше их обновляет tools/update.py),
 # JST Macrohistory R6 и SEC BDC Report 2012–2026 — всё через tools/extra_sources.py. Кладёт файлы в ветку, с которой запущен.
+# Только ручной запуск (первый прогон 20.12 шёл с ветки claude/project-thread-78aoj2).
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-78aoj2]
-    paths: [.github/workflows/oneoff_extra_sources.yml]
 
 permissions:
   contents: write
