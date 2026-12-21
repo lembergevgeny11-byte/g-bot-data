@@ -1,4 +1,4 @@
-# Каталог g-bot-data (обновлён 2026-12-21 07:47 UTC)
+# Каталог g-bot-data (обновлён 2026-12-21 21:29 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
@@ -82,6 +82,12 @@
 | `sec/bdc_report/bdc_report_2024.csv` | 19 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2024.csv |
 | `sec/bdc_report/bdc_report_2025.csv` | 21 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2025.csv |
 | `sec/bdc_report/bdc_report_2026.csv` | 23 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2026.csv |
+| `sec/bdc_report/sec_bdc_all_financial_highlights.csv` | 748 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/sec_bdc_all_financial_highlights.csv |
+| `sec/bdc_report/sec_bdc_all_universe_qc.csv` | 36 КБ | 0000017313 … 0002122354 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/sec_bdc_all_universe_qc.csv |
+| `sec/bdc_report/sec_bdc_pre2022_html_nav.csv` | 6 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/sec_bdc_pre2022_html_nav.csv |
+| `sec/ftd_prices/cusips.txt` | 30 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/ftd_prices/cusips.txt |
+| `sec/ftd_prices/ftd_weekly.csv.gz` | 8049 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/ftd_prices/ftd_weekly.csv.gz |
+| `sec/ftd_prices/urls.txt` | 27 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/ftd_prices/urls.txt |
 | `sec/history/_log.md` | 20 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
 | `sec/history/_state.json` | 2 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_state.json |
 | `sec/history/bankr/2001q1.csv.gz` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q1.csv.gz |

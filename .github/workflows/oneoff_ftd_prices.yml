@@ -1,11 +1,9 @@
 name: Разовая закачка цен SEC fails-to-deliver (21.12)
 
 # 21.12.2026: цены выбывших бумаг для пересчёта BT-P61 (13F value-фонды), tools/ftd_prices.py. Кладёт файл в ветку, с которой запущен.
+# Только ручной запуск (первый прогон 21.12 шёл с ветки claude/project-thread-o7pazo).
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-o7pazo]
-    paths: [sec/ftd_prices/cusips.txt]
 
 permissions:
   contents: write
