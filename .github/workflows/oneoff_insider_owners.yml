@@ -1,0 +1,34 @@
+name: Разовая закачка инсайдеров SEC с владельцами (22.12)
+
+# Формы 3/4/5 за 2006q1–2026q3 с CIK и ролью владельца, см. tools/insider_owners.py. Файлы идут в Release data-sec-insider-2026-12-22.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-n6ctja]
+    paths: [tools/insider_owners.py, .github/workflows/oneoff_insider_owners.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pandas pyarrow
+      - run: python3 tools/insider_owners.py 2006q1 2026q3
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: data-sec-insider-2026-12-22
+        run: |
+          cd _upload/insider
+          for t in sub owner trans hold; do tar cf "insider_$t.tar" *_"$t".parquet; done
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "Инсайдеры SEC 3/4/5 с владельцами, 2006q1–2026q3" --notes "Открытые данные SEC DERA без имён. Описание колонок: tools/insider_owners.py"
+          gh release upload "$TAG" insider_*.tar --clobber
