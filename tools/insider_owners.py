@@ -11,6 +11,7 @@
 """
 import io
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -22,6 +23,7 @@ import pandas as pd
 
 UA = os.environ.get("SEC_USER_AGENT")
 URL = "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{}_form345.zip"
+PAGE = "https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets"
 OUT = "_upload/insider"
 COLS = {
     "sub": ("SUBMISSION", ["ACCESSION_NUMBER", "FILING_DATE", "PERIOD_OF_REPORT", "DATE_OF_ORIG_SUB", "DOCUMENT_TYPE",
@@ -59,12 +61,25 @@ def fetch(url):
     raise SystemExit(f"{url}: не скачалось")
 
 
+def links():
+    """Адреса с самой страницы SEC: у части кварталов имя файла или папка отличаются от общего вида."""
+    page = fetch(PAGE).decode("utf-8", "replace")
+    out = {}
+    for href in re.findall(r'href="([^"]+\.zip)"', page):
+        m = re.search(r"(20\d\d)[-_]?q([1-4])", os.path.basename(href), re.I)
+        if m:
+            out[f"{m[1]}q{m[2]}"] = href if href.startswith("http") else "https://www.sec.gov" + href
+    return out
+
+
 def main(first, last):
     if not UA:
         raise SystemExit("Нет секрета SEC_USER_AGENT")
     os.makedirs(OUT, exist_ok=True)
+    url = links()
+    print("на странице SEC кварталов:", len(url), {q: u for q, u in url.items() if u != URL.format(q)}, flush=True)
     for q in quarters(first, last):
-        z = zipfile.ZipFile(io.BytesIO(fetch(URL.format(q))))
+        z = zipfile.ZipFile(io.BytesIO(fetch(url.get(q, URL.format(q)))))
         names = {os.path.basename(n).upper(): n for n in z.namelist()}
         log = []
         for key, (table, cols) in COLS.items():
