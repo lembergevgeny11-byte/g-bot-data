@@ -1,8 +1,9 @@
-# Каталог g-bot-data (обновлён 2026-12-22 07:33 UTC)
+# Каталог g-bot-data (обновлён 2026-12-22 18:10 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
 | `.gitignore` | 0 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/.gitignore |
+| `dl/predictors.parquet` | 1889011 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/dl/predictors.parquet |
 | `factors/FF5_daily.csv` | 996 КБ | 19630701 … 20261030 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/FF5_daily.csv |
 | `factors/FF5_monthly.csv` | 50 КБ | 196307 … 202610 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/FF5_monthly.csv |
 | `factors/IND49_daily.csv` | 20697 КБ | 19260701 … 20261030 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/factors/IND49_daily.csv |
@@ -65,6 +66,7 @@
 | `options/dolthub_puts/XLV_puts_2019-2026.csv` | 5448 КБ | 2019-05-10 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/options/dolthub_puts/XLV_puts_2019-2026.csv |
 | `options/dolthub_puts/XLY_puts_2019-2026.csv` | 5811 КБ | 2019-05-10 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/options/dolthub_puts/XLY_puts_2019-2026.csv |
 | `osap/osap_permno_ticker_map_sp500.csv` | 42 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/osap/osap_permno_ticker_map_sp500.csv |
+| `osap/osap_sp500_eps_growth_forecast.parquet` | 1808 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/osap/osap_sp500_eps_growth_forecast.parquet |
 | `osap/osap_sp500_short_interest_eps_revisions_1973-2025.parquet` | 6781 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/osap/osap_sp500_short_interest_eps_revisions_1973-2025.parquet |
 | `sec/SEC_XBRL_604_companies_2009-2025.json.gz` | 1510 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/SEC_XBRL_604_companies_2009-2025.json.gz |
 | `sec/bdc_report/bdc_report_2012.csv` | 16 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/bdc_report/bdc_report_2012.csv |
