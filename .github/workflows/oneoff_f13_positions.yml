@@ -1,0 +1,36 @@
+name: Разовая закачка 13F по управляющим (22.12)
+
+# Позиции 13F всех управляющих по кварталам с 2013 года, см. tools/f13_positions.py. Файлы идут в Release data-sec-13f-positions-2026-12-22.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-dg615d]
+    paths: [tools/f13_positions.py, .github/workflows/oneoff_f13_positions.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pandas pyarrow
+      - run: python3 tools/f13_positions.py
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: data-sec-13f-positions-2026-12-22
+        run: |
+          cd _upload/f13
+          tar cf f13_sub.tar *_sub.parquet
+          for y in $(ls *_pos.parquet | grep -oE '20[0-9]{2}' | sort -u); do ls *_pos.parquet | awk -v y="$y" 'match($0,/20[0-9][0-9]/){if(substr($0,RSTART,4)==y)print}' > l.txt; [ -s l.txt ] && tar cf "f13_pos_$y.tar" -T l.txt; done
+          ls -la *.tar
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "SEC 13F: позиции по управляющим, 2013–2026" --notes "Открытые данные SEC без имён. Описание колонок и ловушки: tools/f13_positions.py"
+          gh release upload "$TAG" f13_*.tar --clobber
