@@ -1,11 +1,9 @@
 name: Разовая закачка инсайдеров SEC с владельцами (22.12)
 
 # Формы 3/4/5 за 2006q1–2026q3 с CIK и ролью владельца, см. tools/insider_owners.py. Файлы идут в Release data-sec-insider-2026-12-22.
+# Только ручной запуск (первый прогон 22.12 шёл с ветки claude/project-thread-n6ctja, около 5 минут).
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-n6ctja]
-    paths: [tools/insider_owners.py, .github/workflows/oneoff_insider_owners.yml]
 
 permissions:
   contents: write
