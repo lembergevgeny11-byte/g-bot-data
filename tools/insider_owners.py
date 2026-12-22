@@ -48,13 +48,14 @@ def quarters(a, b):
 
 
 def fetch(url):
-    for i in range(4):
+    for i in range(6):   # sec.gov изредка отвечает 404 на существующий архив, повтор помогает
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=180) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if e.code in (403, 404):
-                raise SystemExit(f"{url}: HTTP {e.code}")
+            if e.code == 403:
+                raise SystemExit(f"{url}: HTTP 403")
+            print(url, "HTTP", e.code, "повтор", flush=True)
             time.sleep(5 * (i + 1))
         except OSError:
             time.sleep(5 * (i + 1))
