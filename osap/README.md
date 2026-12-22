@@ -2,7 +2,9 @@
 
 Источник: Chen, A. Y. and T. Zimmermann (2022), "Open Source Cross-Sectional Asset Pricing", *Critical Finance Review* 11(2), 207–264. Данные: https://www.openassetpricing.com/ (Hugging Face OpenSourceAP/CrossSection, Predictors.parquet), лицензия CC BY 4.0. Сохранено 19.12.2026, только нужные колонки и только бумаги, когда-либо входившие в S&P 500 (по sp500/SP500_tickers_in_out.csv).
 
-Файлы:
+**Брать `osap_sp500.parquet`** — все показатели в одной таблице (22.12.2026): 503 888 строк бумага × месяц, ключ `permno` + `yyyymm`, 1 203 permno, 12 показателей из трёх файлов ниже, значения сверены построчно и не менялись. Собирает `tools/osap_merge.py` (запускать после обновления любого исходного файла). Ловушки: `AnalystRevision` 166 и `ForecastDispersion` 219 бесконечностей, их выбрасывать; `MeanRankRevGrowth` и `AssetGrowth` после 12.2025 это перенос годового отчёта вперёд (до 10.2027).
+
+Исходные файлы (архив, их читают старые тесты):
 - `osap_sp500_short_interest_eps_revisions_1973-2025.parquet` — строка = бумага × месяц: `ticker`, `jb_label`, `permno`, `yyyymm`, `ShortInterest` (short interest Compustat / число акций, середина месяца, с 1973), `AnalystRevision` (изменение среднего прогноза EPS IBES к прошлому месяцу, с 1976), `REV6` (сумма изменений прогноза EPS за 6 мес., делённая на цену, с 1976), `ChNAnalyst` (падение числа аналитиков за 3 мес., 0/1). Знаки и определения — как в SignalDoc.csv OSAP.
 - `osap_sp500_eps_growth_forecast.parquet` — для PEG (22.12.2026): `fgr5yrLag` (прогноз роста EPS на 5 лет, IBES, %, обновляется раз в год в июне с лагом от полугода), `sfe`, `FEPS`, `ForecastDispersion`; ключ permno. Код: tools/osap_growth_forecast.py, тот же workflow с forecast=true.
 - `osap_sp500_revenue_growth.parquet` — для BT-P96 (22.12.2026): `MeanRankRevGrowth` (ранг роста выручки за 5 лет; ранг обратный: меньше = рост быстрее), `EP`, `RevenueSurprise`, `AssetGrowth`; ключ permno. Покрытие с 1990-х около 90%, в 1970-х 43%. С ростом выручки за год связь только 0,20. Код: tools/osap_columns.py, тот же workflow с columns и name.
