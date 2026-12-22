@@ -13,6 +13,14 @@ on:
         description: "Только прогнозы роста EPS (tools/osap_growth_forecast.py), сохранить в osap/"
         type: boolean
         default: false
+      columns:
+        description: "Другие признаки OSAP через запятую (tools/osap_columns.py), сохранить в osap/"
+        type: string
+        default: ""
+      name:
+        description: "Имя файла для columns: osap/osap_sp500_<имя>.parquet"
+        type: string
+        default: "extra"
 
 permissions:
   contents: write
@@ -31,20 +39,25 @@ jobs:
         run: |
           mkdir -p dl
           curl -sSL -o dl/predictors.parquet "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/main/Firm%20Level%20Characteristics/Predictors.parquet"
-          [ "${{ inputs.forecast }}" = "true" ] || curl -sSL -o dl/prices.parquet "https://github.com/Johnbrick123/sp500-data/releases/download/data/prices.parquet"
+          [ "${{ inputs.forecast || inputs.columns != '' }}" = "true" ] || curl -sSL -o dl/prices.parquet "https://github.com/Johnbrick123/sp500-data/releases/download/data/prices.parquet"
           ls -la dl
+      - if: ${{ inputs.columns != '' }}
+        env:
+          COLUMNS_IN: ${{ inputs.columns }}
+          NAME_IN: ${{ inputs.name }}
+        run: python3 -I tools/osap_columns.py dl/predictors.parquet "$COLUMNS_IN" "$NAME_IN"
       - if: ${{ inputs.forecast }}
         run: python3 -I tools/osap_growth_forecast.py dl/predictors.parquet
-      - if: ${{ !inputs.forecast }}
+      - if: ${{ !inputs.forecast && inputs.columns == '' }}
         run: python3 -I tools/osap_check.py dl/predictors.parquet dl/prices.parquet sp500/SP500_tickers_in_out.csv ${{ inputs.save && '--save' || '' }}
       - uses: actions/upload-artifact@v4
-        if: ${{ !inputs.forecast }}
+        if: ${{ !inputs.forecast && inputs.columns == '' }}
         with:
           name: osap_check
           path: out/
           retention-days: 14
       - name: Commit
-        if: ${{ inputs.save || inputs.forecast }}
+        if: ${{ inputs.save || inputs.forecast || inputs.columns != '' }}
         run: |
           python3 tools/catalog.py
           git config user.name "gbot-data[bot]"
