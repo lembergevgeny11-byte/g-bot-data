@@ -1,11 +1,12 @@
 """Инсайдеры: формы SEC 3/4/5 с владельцами, 2006q1 и дальше (набор DERA «Insider Transactions Data Sets»).
 
 Прежний набор (g-bot, sec_insider_nonderiv_2006_2026) не содержит владельцев, поэтому долю инсайдеров по нему
-посчитать нельзя. Здесь из каждого квартального архива берутся четыре таблицы:
+посчитать нельзя. Здесь из каждого квартального архива берутся шесть таблиц:
   sub    — подача: дата, форма, эмитент, тикер, признак плана 10b5-1, исходная дата для исправлений;
   owner  — владелец: CIK и роль (директор / офицер / владелец 10%), без имён и адресов;
   trans  — сделки с обычными бумагами: код, акции, цена, остаток после сделки;
-  hold   — остатки без сделок.
+  hold   — остатки без сделок;
+  dtrans, dhold — то же для производных: там лежат акции класса B и паи, обмениваемые на обычные акции.
 Свободный текст «характер владения» заменён хешем: он нужен только чтобы различать счета одного владельца.
 Выход: _upload/insider/<квартал>_<таблица>.parquet. Запуск: python3 tools/insider_owners.py 2006q1 2026q3
 """
@@ -35,9 +36,15 @@ COLS = {
                                  "NATURE_OF_OWNERSHIP"]),
     "hold": ("NONDERIV_HOLDING", ["ACCESSION_NUMBER", "NONDERIV_HOLDING_SK", "SECURITY_TITLE", "SHRS_OWND_FOLWNG_TRANS",
                                   "DIRECT_INDIRECT_OWNERSHIP", "NATURE_OF_OWNERSHIP"]),
+    # акции класса B и паи, которые меняются на обычные акции, эмитенты пишут в таблицу производных
+    "dtrans": ("DERIV_TRANS", ["ACCESSION_NUMBER", "DERIV_TRANS_SK", "SECURITY_TITLE", "CONV_EXERCISE_PRICE", "TRANS_DATE", "TRANS_CODE",
+                               "TRANS_SHARES", "TRANS_ACQUIRED_DISP_CD", "UNDLYNG_SEC_TITLE", "UNDLYNG_SEC_SHARES",
+                               "SHRS_OWND_FOLWNG_TRANS", "DIRECT_INDIRECT_OWNERSHIP", "NATURE_OF_OWNERSHIP"]),
+    "dhold": ("DERIV_HOLDING", ["ACCESSION_NUMBER", "DERIV_HOLDING_SK", "SECURITY_TITLE", "CONV_EXERCISE_PRICE", "UNDLYNG_SEC_TITLE",
+                                "UNDLYNG_SEC_SHARES", "SHRS_OWND_FOLWNG_TRANS", "DIRECT_INDIRECT_OWNERSHIP", "NATURE_OF_OWNERSHIP"]),
 }
 DATES = ["FILING_DATE", "PERIOD_OF_REPORT", "DATE_OF_ORIG_SUB", "TRANS_DATE"]
-NUMS = ["TRANS_SHARES", "TRANS_PRICEPERSHARE", "SHRS_OWND_FOLWNG_TRANS"]
+NUMS = ["UNDLYNG_SEC_SHARES", "CONV_EXERCISE_PRICE", "TRANS_SHARES", "TRANS_PRICEPERSHARE", "SHRS_OWND_FOLWNG_TRANS"]
 
 
 def quarters(a, b):

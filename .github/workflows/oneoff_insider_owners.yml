@@ -29,6 +29,6 @@ jobs:
           TAG: data-sec-insider-2026-12-22
         run: |
           cd _upload/insider
-          for t in sub owner trans hold; do tar cf "insider_$t.tar" *_"$t".parquet; done
+          for t in sub owner trans hold dtrans dhold; do tar cf "insider_$t.tar" *_"$t".parquet; done
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "Инсайдеры SEC 3/4/5 с владельцами, 2006q1–2026q3" --notes "Открытые данные SEC DERA без имён. Описание колонок: tools/insider_owners.py"
           gh release upload "$TAG" insider_*.tar --clobber
