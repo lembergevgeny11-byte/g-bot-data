@@ -1,4 +1,4 @@
-# Каталог g-bot-data (обновлён 2026-12-23 07:34 UTC)
+# Каталог g-bot-data (обновлён 2026-12-24 03:30 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
@@ -91,7 +91,7 @@
 | `sec/ftd_prices/cusips.txt` | 30 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/ftd_prices/cusips.txt |
 | `sec/ftd_prices/ftd_weekly.csv.gz` | 8049 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/ftd_prices/ftd_weekly.csv.gz |
 | `sec/ftd_prices/urls.txt` | 27 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/ftd_prices/urls.txt |
-| `sec/history/_log.md` | 20 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
+| `sec/history/_log.md` | 21 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_log.md |
 | `sec/history/_state.json` | 2 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/_state.json |
 | `sec/history/bankr/2001q1.csv.gz` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q1.csv.gz |
 | `sec/history/bankr/2001q2.csv.gz` | 13 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2001q2.csv.gz |
@@ -196,6 +196,11 @@
 | `sec/history/bankr/2026q1.csv.gz` | 9 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2026q1.csv.gz |
 | `sec/history/bankr/2026q2.csv.gz` | 9 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2026q2.csv.gz |
 | `sec/history/bankr/2026q3.csv.gz` | 9 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/history/bankr/2026q3.csv.gz |
+| `sec/reit_bdc_2026-12-20/sec_bdc_10k_metrics.csv` | 142 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/reit_bdc_2026-12-20/sec_bdc_10k_metrics.csv |
+| `sec/reit_bdc_2026-12-20/sec_bdc_10k_qc.csv` | 0 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/reit_bdc_2026-12-20/sec_bdc_10k_qc.csv |
+| `sec/reit_bdc_2026-12-20/sec_bdc_financial_highlights.csv` | 133 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/reit_bdc_2026-12-20/sec_bdc_financial_highlights.csv |
+| `sec/reit_bdc_2026-12-20/sec_reit_bdc_qc.csv` | 5 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/reit_bdc_2026-12-20/sec_reit_bdc_qc.csv |
+| `sec/reit_bdc_2026-12-20/sec_reit_debt_maturities.csv` | 363 КБ |  | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/reit_bdc_2026-12-20/sec_reit_debt_maturities.csv |
 | `sec/sec_shares_outstanding_2009_2026.csv` | 299 КБ | 2009-10-27 … 2026-11-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sec/sec_shares_outstanding_2009_2026.csv |
 | `sp500/SP500_changes_since_2019.csv` | 3 КБ | 2019-01-18 … 2026-12-04 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sp500/SP500_changes_since_2019.csv |
 | `sp500/SP500_constituents_by_date_1996-2026.csv` | 5413 КБ | 1996-01-02 … 2026-12-04 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/sp500/SP500_constituents_by_date_1996-2026.csv |
