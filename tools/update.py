@@ -26,6 +26,9 @@ def save(path, data):
 EXTRA = ['PCEPI', 'PCEPILFE', 'CPILFESL', 'ICSA', 'CCSA', 'PAYEMS', 'JTSJOL', 'INDPRO', 'RSAFS', 'HOUST',
          'DFII10', 'DFII5', 'T10YIE', 'T5YIFR', 'DTWEXBGS', 'SOFR', 'DFF', 'NFCI', 'STLFSI4', 'WALCL',
          'RRPONTSYD', 'DCOILWTICO', 'GDP', 'A191RL1Q225SBEA']
+# 30.12.2026, тест BT-P126 (потребитель): кредиты G.19, сбережения и траты BEA, авто, рознь Census, опрос банков ФРС
+EXTRA += ['TOTALSL', 'REVOLSL', 'PSAVERT', 'PCE', 'PCEDG', 'PCES', 'DDURRA3M086SBEA', 'DPCERA3M086SBEA', 'TOTALSA', 'HSN1F',
+          'RSFSDP', 'RSDBS', 'RSMVPD', 'DRSDCILM', 'STDSOTHCONS', 'DRCCLACBS']
 # 20.12.2026: с 19.12 страница fredgraph.csv отвечает 403 на часть запросов из GitHub Actions.
 # Если задан секрет FRED_API_KEY, ряды берутся через официальный API FRED (api.stlouisfed.org) —
 # тот же CSV: observation_date,<ID>, пропуски пустые. Без ключа — как раньше, но с паузой между запросами.
