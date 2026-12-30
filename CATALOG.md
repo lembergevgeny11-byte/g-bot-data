@@ -1,4 +1,4 @@
-# Каталог g-bot-data (обновлён 2026-12-30 09:53 UTC)
+# Каталог g-bot-data (обновлён 2026-12-30 14:33 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
@@ -34,7 +34,7 @@
 | `fred/INDPRO.csv` | 23 КБ | 1919-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/INDPRO.csv |
 | `fred/JTSJOL.csv` | 4 КБ | 2000-12-01 … 2026-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/JTSJOL.csv |
 | `fred/M2SL.csv` | 14 КБ | 1959-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/M2SL.csv |
-| `fred/NFCI.csv` | 50 КБ | 1971-01-08 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/NFCI.csv |
+| `fred/NFCI.csv` | 50 КБ | 1971-01-08 … 2026-12-25 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/NFCI.csv |
 | `fred/PAYEMS.csv` | 18 КБ | 1939-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/PAYEMS.csv |
 | `fred/PCE.csv` | 14 КБ | 1959-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/PCE.csv |
 | `fred/PCEDG.csv` | 13 КБ | 1959-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/PCEDG.csv |
@@ -48,7 +48,7 @@
 | `fred/RSDBS.csv` | 7 КБ | 1992-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/RSDBS.csv |
 | `fred/RSFSDP.csv` | 7 КБ | 1992-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/RSFSDP.csv |
 | `fred/RSMVPD.csv` | 7 КБ | 1992-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/RSMVPD.csv |
-| `fred/SOFR.csv` | 34 КБ | 2018-04-03 … 2026-12-28 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/SOFR.csv |
+| `fred/SOFR.csv` | 35 КБ | 2018-04-03 … 2026-12-29 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/SOFR.csv |
 | `fred/STDSOTHCONS.csv` | 0 КБ | 2011-04-01 … 2026-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/STDSOTHCONS.csv |
 | `fred/STLFSI4.csv` | 31 КБ | 1993-12-31 … 2026-12-18 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/STLFSI4.csv |
 | `fred/T10Y2Y.csv` | 205 КБ | 1976-06-01 … 2026-12-29 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/T10Y2Y.csv |
