@@ -209,3 +209,9 @@
 - 2026-12-30 09:53 UTC все порции на сегодня выполнены
 - 2026-12-31 09:52 UTC старт: SEC_USER_AGENT задан: да, бюджет 25.0 мин, источники sec_bankr,nport,nport_ext
 - 2026-12-31 09:52 UTC все порции на сегодня выполнены
+- 2027-01-01 10:14 UTC старт: SEC_USER_AGENT задан: да, бюджет 25.0 мин, источники sec_bankr,nport,nport_ext
+- 2027-01-01 10:14 UTC формат efts: ключи ответа ['_shards', 'aggregations', 'hits', 'query', 'timed_out', 'took'], поля записи ['adsh', 'biz_locations', 'biz_states', 'ciks', 'display_names', 'file_date', 'file_description', 'file_num', 'file_type', 'film_num', 'form', 'inc_states', 'items', 'ma_i_individual', 'period_ending', 'root_forms', 'sequence', 'sics', 'xsl']
+- 2027-01-01 10:14 UTC sec_bankr 2026q4: 807 строк, банкротств 8-K: 25
+- 2027-01-01 10:14 UTC nport 2026q4: ОШИБКА нет архива 2026q4
+- 2027-01-01 10:14 UTC nport_ext 2026q4: ОШИБКА не скачан 2026q4_nport.zip (код 404)
+- 2027-01-01 10:14 UTC все порции на сегодня выполнены
