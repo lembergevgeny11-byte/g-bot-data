@@ -1,4 +1,4 @@
-# Каталог g-bot-data (обновлён 2027-01-01 10:14 UTC)
+# Каталог g-bot-data (обновлён 2027-01-01 15:10 UTC)
 
 | Файл | Размер | Период | Прямая ссылка |
 |---|---|---|---|
@@ -15,13 +15,13 @@
 | `fred/CPILFESL.csv` | 14 КБ | 1957-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/CPILFESL.csv |
 | `fred/DCOILWTICO.csv` | 172 КБ | 1986-01-02 … 2026-12-29 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DCOILWTICO.csv |
 | `fred/DDURRA3M086SBEA.csv` | 14 КБ | 1959-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DDURRA3M086SBEA.csv |
-| `fred/DFF.csv` | 432 КБ | 1954-07-01 … 2026-12-29 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DFF.csv |
-| `fred/DFII10.csv` | 97 КБ | 2003-01-02 … 2026-12-29 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DFII10.csv |
-| `fred/DFII5.csv` | 98 КБ | 2003-01-02 … 2026-12-29 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DFII5.csv |
-| `fred/DGS10.csv` | 263 КБ | 1962-01-02 … 2026-12-29 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DGS10.csv |
-| `fred/DGS2.csv` | 212 КБ | 1976-06-01 … 2026-12-29 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DGS2.csv |
-| `fred/DGS30.csv` | 202 КБ | 1977-02-15 … 2026-12-29 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DGS30.csv |
-| `fred/DGS3MO.csv` | 183 КБ | 1981-09-01 … 2026-12-29 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DGS3MO.csv |
+| `fred/DFF.csv` | 432 КБ | 1954-07-01 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DFF.csv |
+| `fred/DFII10.csv` | 97 КБ | 2003-01-02 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DFII10.csv |
+| `fred/DFII5.csv` | 98 КБ | 2003-01-02 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DFII5.csv |
+| `fred/DGS10.csv` | 263 КБ | 1962-01-02 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DGS10.csv |
+| `fred/DGS2.csv` | 212 КБ | 1976-06-01 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DGS2.csv |
+| `fred/DGS30.csv` | 202 КБ | 1977-02-15 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DGS30.csv |
+| `fred/DGS3MO.csv` | 183 КБ | 1981-09-01 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DGS3MO.csv |
 | `fred/DPCERA3M086SBEA.csv` | 14 КБ | 1959-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DPCERA3M086SBEA.csv |
 | `fred/DRCCLACBS.csv` | 2 КБ | 1991-01-01 … 2026-07-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DRCCLACBS.csv |
 | `fred/DRSDCILM.csv` | 2 КБ | 1991-10-01 … 2026-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/DRSDCILM.csv |
@@ -43,7 +43,7 @@
 | `fred/PCES.csv` | 14 КБ | 1959-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/PCES.csv |
 | `fred/PSAVERT.csv` | 12 КБ | 1959-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/PSAVERT.csv |
 | `fred/REVOLSL.csv` | 14 КБ | 1968-01-01 … 2026-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/REVOLSL.csv |
-| `fred/RRPONTSYD.csv` | 93 КБ | 2003-02-07 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/RRPONTSYD.csv |
+| `fred/RRPONTSYD.csv` | 93 КБ | 2003-02-07 … 2026-12-31 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/RRPONTSYD.csv |
 | `fred/RSAFS.csv` | 8 КБ | 1992-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/RSAFS.csv |
 | `fred/RSDBS.csv` | 7 КБ | 1992-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/RSDBS.csv |
 | `fred/RSFSDP.csv` | 7 КБ | 1992-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/RSFSDP.csv |
@@ -51,15 +51,15 @@
 | `fred/SOFR.csv` | 35 КБ | 2018-04-03 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/SOFR.csv |
 | `fred/STDSOTHCONS.csv` | 0 КБ | 2011-04-01 … 2026-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/STDSOTHCONS.csv |
 | `fred/STLFSI4.csv` | 31 КБ | 1993-12-31 … 2026-12-25 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/STLFSI4.csv |
-| `fred/T10Y2Y.csv` | 205 КБ | 1976-06-01 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/T10Y2Y.csv |
-| `fred/T10Y3M.csv` | 182 КБ | 1982-01-04 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/T10Y3M.csv |
-| `fred/T10YIE.csv` | 96 КБ | 2003-01-02 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/T10YIE.csv |
-| `fred/T5YIFR.csv` | 96 КБ | 2003-01-02 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/T5YIFR.csv |
+| `fred/T10Y2Y.csv` | 205 КБ | 1976-06-01 … 2026-12-31 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/T10Y2Y.csv |
+| `fred/T10Y3M.csv` | 182 КБ | 1982-01-04 … 2026-12-31 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/T10Y3M.csv |
+| `fred/T10YIE.csv` | 96 КБ | 2003-01-02 … 2026-12-31 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/T10YIE.csv |
+| `fred/T5YIFR.csv` | 96 КБ | 2003-01-02 … 2026-12-31 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/T5YIFR.csv |
 | `fred/TOTALSA.csv` | 10 КБ | 1976-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/TOTALSA.csv |
 | `fred/TOTALSL.csv` | 20 КБ | 1943-01-01 … 2026-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/TOTALSL.csv |
 | `fred/UNRATE.csv` | 13 КБ | 1948-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/UNRATE.csv |
 | `fred/USREC.csv` | 26 КБ | 1854-12-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/USREC.csv |
-| `fred/WALCL.csv` | 23 КБ | 2002-12-18 … 2026-12-23 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/WALCL.csv |
+| `fred/WALCL.csv` | 23 КБ | 2002-12-18 … 2026-12-30 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/fred/WALCL.csv |
 | `macro/CPI_US_monthly_1913-2026.csv` | 28 КБ | 1913-01-01 … 2026-09-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/CPI_US_monthly_1913-2026.csv |
 | `macro/FED_excess_bond_premium_monthly.csv` | 43 КБ | 1973-01-01 … 2026-11-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/FED_excess_bond_premium_monthly.csv |
 | `macro/FRED_macro_monthly_CPI_UNRATE_USREC_M2_1854-2026.csv` | 84 КБ | 1854-12-01 … 2026-10-01 | https://raw.githubusercontent.com/lembergevgeny11-byte/g-bot-data/main/macro/FRED_macro_monthly_CPI_UNRATE_USREC_M2_1854-2026.csv |
